@@ -1,18 +1,15 @@
 # AntiForensics-filename-randomiser
-Randomise file names (and directories if set too), while keeping the file extension.
-
-CAREFUL: This will make changes to all the files and possibly directories in the folder it is ran.
-Read the instructions and maybe do a few tests to see how it works
+Randomise file names within folders, while keeping the file extension.
 
 # USAGE:
--p: prefix is how many of the start of the file you want to remail the same.
-Example file1.jpg will be changes to: 
-fi(random).jpg if this is set to 2 and it will be
-fil(random).jpg if it is set to 3, or
-(random).jpg if set to 0
+Mandatory flags:
+-p: prefix - how many characters you wish to remain at the start of the file name
+-l: new length of files - the extension (like .jpg) will remain the same unless the -e flag is used
 
+Optional flags:
+-r: recursive - this will change the name of files in embedded folders. This will not change directory names
+-e: ignore extensions - this will remove extensions and randomize the whole file
 
--l length of the length of the created file. The extention (like .jpg) will remain the same
-
--d: If this is set, then it will also randomise directories
-
+Examples:
+./program.sh -p 0 -l 5 folder - this will make the file names 5 characters
+./program.sh -p 0 -l 5 -r folder - this will make the file names 5 characters and work in all directories in the folder
