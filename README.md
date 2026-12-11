@@ -1,7 +1,7 @@
 # AntiForensics-filename-randomiser
 Randomize file names within folders, while keeping the file extension and an optional prefix.
 
-<ins>Filenames are metadata that can leak even when encryption is used. TrueCrypt/VeraCrypt protect data, but depending on the configuration, the OS may cache filenames, sizes, timestamps and directory structure. This may be enough for an investigator to reconstruct activity. Randomizing filenames to random strings increases the cost for an attacker.</ins>
+<ins>Filenames are metadata that can leak even when encryption is used. TrueCrypt/VeraCrypt protect data, but depending on the configuration, the OS may cache filenames, sizes, timestamps and directory structure. For example, through .bash_history or Windows system event logs, page files, hibernation files, editor logs and other 3rd party application logs. This may be enough for an examiner to reconstruct activity. Randomizing filenames to random strings increases the cost for an attacker.</ins>
 
 
 ## USAGE:
