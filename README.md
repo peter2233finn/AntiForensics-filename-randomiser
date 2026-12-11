@@ -1,15 +1,29 @@
 # AntiForensics-filename-randomiser
 Randomise file names within folders, while keeping the file extension.
 
-# USAGE:
-Mandatory flags:
+<ins>Filenames are metadata that can leak even when encryption is used. TrueCrypt/VeraCrypt protect data, but depending on the configuration, the OS may cache filenames, sizes, timestamps and directory structure. This may be enough for an investigator to reconstruct activity. Randomizing filenames to random strings increases the cost of an investigation.</ins>
+
+
+## USAGE:
+### Mandatory flags:
 -p: prefix - how many characters you wish to remain at the start of the file name
 -l: new length of files - the extension (like .jpg) will remain the same unless the -e flag is used
 
-Optional flags:
+### Optional flags:
 -r: recursive - this will change the name of files in embedded folders. This will not change directory names
 -e: ignore extensions - this will remove extensions and randomize the whole file
 
-Examples:
-./program.sh -p 0 -l 5 folder - this will make the file names 5 characters
-./program.sh -p 0 -l 5 -r folder - this will make the file names 5 characters and work in all directories in the folder
+### Examples:
+To make the file names 5 characters
+```
+./program.sh -p 0 -l 5 folder
+```
+To make the file names 10 characters and do this in all directories
+```
+./program.sh -p 0 -l 10 -r folder
+```
+
+Like the previous command, this will make the file names 10 characters, do this in all directories but will keep the first 4 characters of the file name
+```
+./program.sh -p 4 -l 10 -r folder
+```
