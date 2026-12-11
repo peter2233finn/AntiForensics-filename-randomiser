@@ -1,5 +1,5 @@
 # AntiForensics-filename-randomiser
-Randomise file names within folders, while keeping the file extension.
+Randomize file names within folders, while keeping the file extension and an optional prefix.
 
 <ins>Filenames are metadata that can leak even when encryption is used. TrueCrypt/VeraCrypt protect data, but depending on the configuration, the OS may cache filenames, sizes, timestamps and directory structure. This may be enough for an investigator to reconstruct activity. Randomizing filenames to random strings increases the cost of an investigation.</ins>
 
