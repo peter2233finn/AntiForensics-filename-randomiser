@@ -1,7 +1,7 @@
 #! /bin/bash
 
 length=-2
-prefix=-2
+prefix=0
 while getopts ":p:l:" arg; do
   case $arg in
     p) prefix=$OPTARG;;
@@ -24,32 +24,58 @@ for x in $@; do
 	[[ "$x" = "-e" ]] && ext=0 && break
 done
 
-randomizedir() {
-	echo "randomizing the filenames in directory: $*"
+for x in $@; do
+	[[ "$x" = "-h" ]] && errormsg="Help menu:\n" && break
+done
 
-	ls -Ap "$*" | grep -v '/' | while read f; do
- [ $ext -eq 1 ] && [[ "$f" == *"."* ]] && extention=".$(echo $f | tr '.' ' ' | awk '{print $NF}')"
- 		overwritealert=1
-		random=$(head /dev/urandom | tr -dc A-Za-z0-9 | head -c $length )
-		fileprefix=$(echo ${f::$prefix})
-		newfile="${*}/${fileprefix}${random}${extention}"
+dir=0
+for x in $@; do
+	[[ "$x" = "-d" ]] && dir=1 && break
+done
+
+dry=1
+for x in $@; do
+	[[ "$x" = "-x" ]] && dry=0 && break
+done
+
+randomizeFile() {
+	file="$1"
+	folder=$(echo $file | sed 's|[^/]*$||')
+ 	[ $ext -eq 1 ] && [[ "$file" == *"."* ]] && extention=".$(echo $file | tr '.' ' ' | awk '{print $NF}')"
+ 	
+	overwritealert=1
+	random=$(head /dev/urandom | tr -dc A-Za-z0-9 | head -c $length )
+	fileprefix=$(echo ${file::$prefix})
+	newfile="${folder}${fileprefix}${random}${extention}"
 		
 		# Check to ensure we arent overwriting a file
 		if [ -z "$(ls "$newfile" 2> /dev/null)" ]; then
-			mv -v "${*}/${f}" "${newfile}"
+			[ $dry -eq 0 ] && mv -v "${file}" "${newfile}"
+			[ $dry -eq 1 ] && echo "mv -v \"${file}\" \"${newfile}\""
 		else
-			echo "NOT DOING: mv '${*}/${f}' '${newfile}' as destionation file already exists"
+			echo "# SKIPPING: mv '${*}/${file}' '${newfile}' as destionation file already exists "
 		fi
+
+}
+
+randomizedir() {
+	echo "# randomizing the filenames in directory: $*"
+
+	ls -Ap "$1" | grep -v '/' | while read f; do
+		randomizeFile "$1/$f"
 	done
 }
 
 [ $length -le 0 ] && errormsg+="Please set the length to above 0\n"
-[ $prefix -le -1 ] && errormsg+="Please set the prefix to 0 or above\n"
 
 if [ ! -z "$errormsg" ]; then
 	printf "$errormsg"
-	echo "Usage: ./FileNameRandomizer.sh -l (new length of files) -p (prefix of files) (directory to work on)"
-	echo "optional: -e (ignore extentions) -r (Do recersive - this will ignore folder names)"
+	printf "\nUsage: ./program.sh -l (new length of files) -p (prefix of files) directory\n
+optional:
+-e ignore extentions
+-r Do recersive - this will ignore folder names
+-d include directories - this will do all directories recersivly
+-x execute. skip the dry run - THIS WILL MODIFY FILES AND FOLDERS\n"a
 	exit 1
 fi
 
@@ -59,4 +85,10 @@ if [ $recersive -eq 1 ]; then
 	done
 else
 	randomizedir "$folder"
+fi
+
+if [ $dir -eq 1 ]; then
+	find "$folder" -type d -printf '%d\t%p\n' | sort -rn | cut -f2- |head -n -1 | while read d; do
+		randomizeFile "$d"
+	done
 fi
