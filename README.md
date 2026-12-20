@@ -12,6 +12,8 @@ Randomize file names within folders, while keeping the file extension and an opt
 ### Optional flags:
 -r: recursive - this will change the name of files in embedded folders. This will not change directory names
 -e: ignore extensions - this will remove extensions and randomize the whole file
+-x: execute. otherwise will print out a runable script for review before user executes it
+-d: do directories recursively
 
 ### Examples:
 To make the file names 5 characters
